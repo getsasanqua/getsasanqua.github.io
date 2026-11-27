@@ -3,14 +3,13 @@ import {
   ArrowUpRight,
   Check,
   Clock,
-  Cpu,
   Download,
   Github,
   Keyboard,
   Layers,
-  ShieldCheck,
 } from 'lucide-react';
 import sasanquaLogo from './assets/sasanqua-logo.png';
+import { KbdShortcut } from './components/ShortcutKeys';
 import { ThemePill } from './components/ThemePill';
 import { ToolIcon } from './components/ToolIcon';
 import { WorkbenchPreview } from './components/WorkbenchPreview';
@@ -19,6 +18,8 @@ import {
   GITHUB_ORG_URL,
   GITHUB_RELEASES_URL,
   type Lang,
+  TOOL_CATEGORIES,
+  TOOL_CATEGORY_MAP,
   type ToolCategory,
   TOOLS,
 } from './data/content';
@@ -165,24 +166,19 @@ export default function App() {
                 </a>
               </div>
 
-              <div className="font-mono-tabular mt-5 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[11.5px] text-[var(--text-muted)]">
-                <span>{t.hero.metaVersion}</span>
+              <div className="font-mono-tabular mt-5 flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-[11.5px] text-[var(--text-muted)]">
+                <span>{t.hero.metaMac}</span>
                 <span aria-hidden="true">·</span>
                 <span>{t.hero.metaPlatforms}</span>
-                <span aria-hidden="true">·</span>
-                <span className="inline-flex items-center gap-1 rounded bg-[var(--state-success-soft)] px-2 py-0.5 font-medium text-[var(--state-success)]">
-                  <ShieldCheck className="h-3 w-3" strokeWidth={1.9} />
-                  {t.hero.metaRam}
-                </span>
               </div>
             </div>
 
-            {/* Interactive Two-Tier Spotlight & Smart Clipboard Preview */}
+            {/* Interactive Spotlight & Smart Clipboard Preview */}
             <WorkbenchPreview lang={lang} />
           </div>
         </section>
 
-        {/* How It Works — On-Demand Smart Clipboard & Two-Tier Shell */}
+        {/* How It Works */}
         <section id="workflow" className="border-b border-[var(--border-subtle)] px-5 py-16 sm:px-8 sm:py-24">
           <div className="mx-auto max-w-[1160px]">
             <div className="max-w-[68ch]">
@@ -195,7 +191,6 @@ export default function App() {
             </div>
 
             <div className="mt-10 grid grid-cols-1 overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] lg:grid-cols-2 lg:divide-x lg:divide-[var(--border-subtle)]">
-              {/* Left Column: Smart Clipboard Detection */}
               <div className="flex flex-col justify-between p-6 sm:p-8">
                 <div>
                   <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-inset)] text-[var(--accent-primary)]">
@@ -214,22 +209,17 @@ export default function App() {
                     <span className="text-[13px] text-[var(--text-secondary)]">
                       {t.workflow.hotkey1Desc}
                     </span>
-                    <kbd className="font-mono-tabular shrink-0 rounded-md border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-1 text-xs font-medium text-[var(--text-primary)]">
-                      ⌘ K
-                    </kbd>
+                    <KbdShortcut keys={['cmd', 'K']} size="md" tone="strong" />
                   </div>
                   <div className="flex items-center justify-between gap-4 py-3.5">
                     <span className="text-[13px] text-[var(--text-secondary)]">
                       {t.workflow.hotkey2Desc}
                     </span>
-                    <kbd className="font-mono-tabular shrink-0 rounded-md border border-[var(--accent-primary)] bg-[var(--accent-primary-soft)] px-2.5 py-1 text-xs font-medium text-[var(--accent-primary-text)]">
-                      ⌘ ⇧ V
-                    </kbd>
+                    <KbdShortcut keys={['cmd', 'shift', 'V']} size="md" tone="accent" />
                   </div>
                 </div>
               </div>
 
-              {/* Right Column: Two-Tier Shell */}
               <div className="flex flex-col justify-between border-t border-[var(--border-subtle)] p-6 sm:p-8 lg:border-t-0">
                 <div>
                   <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-inset)] text-[var(--text-primary)]">
@@ -266,7 +256,7 @@ export default function App() {
           </div>
         </section>
 
-        {/* Phase 1 Built-In Tools Catalog */}
+        {/* Built-In Tools Catalog */}
         <section id="tools" className="border-b border-[var(--border-subtle)] px-5 py-16 sm:px-8 sm:py-24">
           <div className="mx-auto max-w-[1160px]">
             <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
@@ -280,83 +270,132 @@ export default function App() {
               </div>
 
               <div
-                className="inline-flex shrink-0 self-start rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-inset)] p-1 md:self-end"
+                className="flex flex-wrap items-center gap-2 self-start md:self-end"
                 role="tablist"
-                aria-label="Filter Phase 1 tools"
+                aria-label="Filter tools"
               >
-                {(
-                  [
-                    { id: 'all', label: `${t.toolsSection.filterAll} (8)` },
-                    { id: 'generators', label: `${t.toolsSection.filterGen} (4)` },
-                    { id: 'text', label: `${t.toolsSection.filterText} (4)` },
-                  ] as const
-                ).map((tab) => {
-                  const active = toolFilter === tab.id;
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={toolFilter === 'all'}
+                  onClick={() => setToolFilter('all')}
+                  className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium transition-colors ${
+                    toolFilter === 'all'
+                      ? 'border-transparent bg-[var(--pill-active-bg)] text-[var(--pill-active-text)]'
+                      : 'border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]'
+                  }`}
+                >
+                  <span>{t.toolsSection.filterAll}</span>
+                  <span
+                    className={`font-mono-tabular text-[11px] ${
+                      toolFilter === 'all'
+                        ? 'text-[var(--pill-active-count)]'
+                        : 'text-[var(--text-muted)]'
+                    }`}
+                  >
+                    {TOOLS.length}
+                  </span>
+                </button>
+                {TOOL_CATEGORIES.map((category) => {
+                  const active = toolFilter === category.id;
+                  const count = TOOLS.filter((item) => item.category === category.id).length;
                   return (
                     <button
-                      key={tab.id}
+                      key={category.id}
                       type="button"
                       role="tab"
                       aria-selected={active}
-                      onClick={() => setToolFilter(tab.id)}
-                      className={`cursor-pointer rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
+                      onClick={() => setToolFilter(category.id)}
+                      className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium transition-colors ${
                         active
-                          ? 'bg-[var(--bg-surface)] text-[var(--text-primary)]'
-                          : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
+                          ? 'border-transparent bg-[var(--pill-active-bg)] text-[var(--pill-active-text)]'
+                          : 'border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]'
                       }`}
                     >
-                      {tab.label}
+                      <span
+                        className="h-1.5 w-1.5 shrink-0 rounded-full"
+                        style={{ backgroundColor: `var(${category.dotVar})` }}
+                        aria-hidden="true"
+                      />
+                      <span>{category.label[lang]}</span>
+                      <span
+                        className={`font-mono-tabular text-[11px] ${
+                          active ? 'text-[var(--pill-active-count)]' : 'text-[var(--text-muted)]'
+                        }`}
+                      >
+                        {count}
+                      </span>
                     </button>
                   );
                 })}
               </div>
             </div>
 
-            <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {visibleTools.map((tool) => (
-                <article
-                  key={tool.id}
-                  className="flex flex-col rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--bg-surface-hover)]"
-                >
-                  <div className="flex items-start gap-3">
-                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-inset)] text-[var(--text-primary)]">
-                      <ToolIcon id={tool.id} className="h-4 w-4" />
-                    </div>
-                    <div className="min-w-0">
-                      <h3 className="text-[14px] font-semibold leading-snug text-[var(--text-primary)]">
-                        {tool.name}
+            <div className="mt-8">
+              {(toolFilter === 'all'
+                ? TOOL_CATEGORIES
+                : TOOL_CATEGORIES.filter((c) => c.id === toolFilter)
+              ).map((category, index) => {
+                const groupTools = visibleTools.filter((tool) => tool.category === category.id);
+                if (groupTools.length === 0) return null;
+                return (
+                  <div
+                    key={category.id}
+                    className={index > 0 ? 'mt-7 border-t border-[var(--border-subtle)] pt-7' : ''}
+                  >
+                    <div className="mb-4 flex items-center gap-2">
+                      <span
+                        className="h-2 w-2 shrink-0 rounded-full"
+                        style={{ backgroundColor: `var(${category.dotVar})` }}
+                        aria-hidden="true"
+                      />
+                      <h3 className="text-[14px] font-semibold tracking-tight text-[var(--text-primary)]">
+                        {category.label[lang]}
                       </h3>
-                      <p className="mt-1.5 text-[13px] leading-[1.45] text-[var(--text-secondary)]">
-                        {tool.description[lang]}
-                      </p>
+                      <span className="font-mono-tabular text-[12px] text-[var(--text-muted)]">
+                        {groupTools.length}
+                      </span>
+                    </div>
+                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                      {groupTools.map((tool) => {
+                        const cat = TOOL_CATEGORY_MAP[tool.category];
+                        return (
+                          <article
+                            key={tool.id}
+                            className="flex flex-col rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--bg-surface-hover)]"
+                          >
+                            <div className="flex items-start gap-3">
+                              <div
+                                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border"
+                                style={{
+                                  backgroundColor: `var(${cat.softVar})`,
+                                  borderColor: `var(${cat.borderVar})`,
+                                  color: `var(${cat.iconVar})`,
+                                }}
+                              >
+                                <ToolIcon id={tool.id} className="h-[18px] w-[18px]" />
+                              </div>
+                              <div className="min-w-0">
+                                <h4 className="text-[14px] font-semibold leading-snug text-[var(--text-primary)]">
+                                  {tool.name}
+                                </h4>
+                                <p className="mt-1 text-[13px] leading-[1.45] text-[var(--text-secondary)]">
+                                  {tool.description[lang]}
+                                </p>
+                              </div>
+                            </div>
+                          </article>
+                        );
+                      })}
                     </div>
                   </div>
-
-                  <div className="font-mono-tabular mt-auto flex items-center justify-between border-t border-[var(--border-subtle)] pt-3 mt-4 text-[10.5px] text-[var(--text-muted)]">
-                    <span
-                      className={
-                        tool.engine === 'rust'
-                          ? 'text-[var(--accent-primary-text)]'
-                          : 'text-[var(--text-muted)]'
-                      }
-                    >
-                      {tool.engine === 'rust'
-                        ? t.toolsSection.engineRust
-                        : t.toolsSection.engineTs}
-                    </span>
-                    <span>
-                      {tool.tier === 'inline'
-                        ? t.toolsSection.tierInline
-                        : t.toolsSection.tierExpanded}
-                    </span>
-                  </div>
-                </article>
-              ))}
+                );
+              })}
             </div>
           </div>
         </section>
 
-        {/* Privacy & Native Rust Architecture */}
+        {/* Privacy & Performance */}
         <section id="privacy" className="border-b border-[var(--border-subtle)] px-5 py-16 sm:px-8 sm:py-24">
           <div className="mx-auto max-w-[1160px]">
             <div className="max-w-[66ch]">
@@ -372,24 +411,11 @@ export default function App() {
               {t.privacy.rows.map((row) => (
                 <div
                   key={row.label}
-                  className="grid grid-cols-1 gap-4 p-6 sm:px-8 md:grid-cols-[240px_1fr] md:items-start"
+                  className="grid grid-cols-1 gap-3 p-6 sm:px-8 md:grid-cols-[220px_1fr] md:items-start"
                 >
-                  <div className="flex flex-wrap items-center gap-2 md:flex-col md:items-start">
-                    <span className="text-[13px] font-medium text-[var(--text-muted)]">
-                      {row.label}
-                    </span>
-                    <span
-                      className={`font-mono-tabular rounded px-2 py-0.5 text-[10.5px] font-semibold ${
-                        row.badgeTone === 'emerald'
-                          ? 'bg-[var(--state-success-soft)] text-[var(--state-success)]'
-                          : row.badgeTone === 'cyan'
-                            ? 'bg-[var(--accent-primary-soft)] text-[var(--accent-primary-text)]'
-                            : 'border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)]'
-                      }`}
-                    >
-                      {row.badge}
-                    </span>
-                  </div>
+                  <span className="text-[13px] font-medium text-[var(--text-muted)]">
+                    {row.label}
+                  </span>
 
                   <div>
                     <h3 className="text-[16px] font-semibold text-[var(--text-primary)]">
@@ -405,7 +431,7 @@ export default function App() {
           </div>
         </section>
 
-        {/* Honest Phase 1 vs Phase 2 Roadmap */}
+        {/* Coming Next */}
         <section id="roadmap" className="border-b border-[var(--border-subtle)] px-5 py-16 sm:px-8 sm:py-24">
           <div className="mx-auto max-w-[1160px]">
             <div className="max-w-[66ch]">
@@ -417,50 +443,23 @@ export default function App() {
               </p>
             </div>
 
-            <div className="mt-10 grid grid-cols-1 overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] md:grid-cols-2 md:divide-x md:divide-[var(--border-subtle)]">
-              <div className="p-6 sm:p-8">
-                <div className="flex items-center justify-between gap-2 pb-4 border-b border-[var(--border-subtle)]">
-                  <h3 className="text-[16px] font-semibold text-[var(--text-primary)]">
-                    {t.roadmap.phase1Title}
-                  </h3>
-                  <span className="font-mono-tabular rounded bg-[var(--state-success-soft)] px-2 py-0.5 text-[10.5px] font-semibold text-[var(--state-success)]">
-                    v0.1.0
-                  </span>
+            <div className="mt-8 divide-y divide-[var(--border-subtle)] overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]">
+              {t.roadmap.items.map((item) => (
+                <div
+                  key={item.title}
+                  className="flex flex-col gap-1.5 p-6 sm:px-8 md:flex-row md:items-center md:justify-between md:gap-8"
+                >
+                  <div className="flex items-center gap-2.5">
+                    <Clock className="h-4 w-4 shrink-0 text-[var(--text-muted)]" strokeWidth={1.75} />
+                    <h3 className="text-[15px] font-semibold text-[var(--text-primary)]">
+                      {item.title}
+                    </h3>
+                  </div>
+                  <p className="text-[14px] text-[var(--text-secondary)] md:text-right">
+                    {item.detail}
+                  </p>
                 </div>
-                <ul className="mt-4 space-y-3">
-                  {t.roadmap.phase1Items.map((item) => (
-                    <li key={item} className="flex items-start gap-2.5 text-[14px] leading-[1.5] text-[var(--text-secondary)]">
-                      <Check
-                        className="mt-0.5 h-4 w-4 shrink-0 text-[var(--state-success)]"
-                        strokeWidth={2}
-                      />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="border-t border-[var(--border-subtle)] p-6 sm:p-8 md:border-t-0">
-                <div className="flex items-center justify-between gap-2 pb-4 border-b border-[var(--border-subtle)]">
-                  <h3 className="text-[16px] font-semibold text-[var(--text-primary)]">
-                    {t.roadmap.phase2Title}
-                  </h3>
-                  <span className="font-mono-tabular rounded border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2 py-0.5 text-[10.5px] font-medium text-[var(--text-muted)]">
-                    NEXT
-                  </span>
-                </div>
-                <ul className="mt-4 space-y-3">
-                  {t.roadmap.phase2Items.map((item) => (
-                    <li key={item} className="flex items-start gap-2.5 text-[14px] leading-[1.5] text-[var(--text-secondary)]">
-                      <Clock
-                        className="mt-0.5 h-4 w-4 shrink-0 text-[var(--text-muted)]"
-                        strokeWidth={1.75}
-                      />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              ))}
             </div>
           </div>
         </section>
@@ -518,30 +517,21 @@ export default function App() {
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-5 py-8 sm:px-8">
-        <div className="mx-auto flex max-w-[1160px] flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
-          <div className="flex items-center gap-2.5">
-            <img src={sasanquaLogo} alt="Sasanqua" className="h-6 w-6 rounded-md" />
-            <span className="text-sm font-semibold">Sasanqua</span>
-            <span className="hidden text-xs text-[var(--text-muted)] sm:inline">
-              — {t.footer.tagline}
-            </span>
-          </div>
-
-          <div className="font-mono-tabular flex flex-wrap items-center gap-4 text-[11.5px] text-[var(--text-muted)]">
-            <span className="inline-flex items-center gap-1.5">
-              <Cpu className="h-3.5 w-3.5" strokeWidth={1.75} />
-              {t.footer.stack}
-            </span>
-            <a
-              href={GITHUB_ORG_URL}
-              target="_blank"
-              rel="noreferrer"
-              className="text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)]"
-            >
-              github.com/getsasanqua
-            </a>
-          </div>
+      <footer className="border-t border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-5 py-6 sm:px-8">
+        <div className="mx-auto flex max-w-[1160px] flex-col items-start justify-between gap-3 sm:flex-row sm:items-center">
+          <span className="font-mono-tabular text-[11.5px] text-[var(--text-muted)]">
+            © 2026 Sasanqua
+          </span>
+          <a
+            href={GITHUB_ORG_URL}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="GitHub"
+            title="GitHub"
+            className="inline-flex items-center justify-center text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)]"
+          >
+            <Github className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+          </a>
         </div>
       </footer>
     </div>

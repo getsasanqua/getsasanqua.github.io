@@ -32,6 +32,31 @@
   --state-danger: #DC2626;
   --state-danger-soft: rgba(220, 38, 38, 0.09);
 
+  /* Filter Pill & Category Group Tokens — Light */
+  --pill-active-bg: #14161A;
+  --pill-active-text: #FFFFFF;
+  --pill-active-count: rgba(255, 255, 255, 0.72);
+
+  --cat-hash-dot: #10B981;
+  --cat-hash-icon: #047857;
+  --cat-hash-soft: rgba(16, 185, 129, 0.11);
+  --cat-hash-border: rgba(16, 185, 129, 0.24);
+
+  --cat-gen-dot: #8B5CF6;
+  --cat-gen-icon: #6D28D9;
+  --cat-gen-soft: rgba(139, 92, 246, 0.11);
+  --cat-gen-border: rgba(139, 92, 246, 0.24);
+
+  --cat-text-dot: #F43F5E;
+  --cat-text-icon: #BE123C;
+  --cat-text-soft: rgba(244, 63, 94, 0.10);
+  --cat-text-border: rgba(244, 63, 94, 0.22);
+
+  --cat-time-dot: #F59E0B;
+  --cat-time-icon: #B45309;
+  --cat-time-soft: rgba(245, 158, 11, 0.11);
+  --cat-time-border: rgba(245, 158, 11, 0.24);
+
   --shadow-spotlight: 0 24px 64px -12px rgba(15, 23, 42, 0.18), 0 4px 16px -4px rgba(15, 23, 42, 0.08);
   --shadow-window: 0 20px 56px -14px rgba(15, 23, 42, 0.14), 0 2px 8px rgba(15, 23, 42, 0.06);
 
@@ -69,6 +94,31 @@
   --state-warning-soft: rgba(251, 191, 36, 0.14);
   --state-danger: #F87171;
   --state-danger-soft: rgba(248, 113, 113, 0.12);
+
+  /* Filter Pill & Category Group Tokens — Dark */
+  --pill-active-bg: #F2F4F8;
+  --pill-active-text: #141517;
+  --pill-active-count: rgba(20, 21, 23, 0.65);
+
+  --cat-hash-dot: #34D399;
+  --cat-hash-icon: #6EE7B7;
+  --cat-hash-soft: rgba(52, 211, 153, 0.12);
+  --cat-hash-border: rgba(52, 211, 153, 0.24);
+
+  --cat-gen-dot: #A78BFA;
+  --cat-gen-icon: #C4B5FD;
+  --cat-gen-soft: rgba(167, 139, 250, 0.13);
+  --cat-gen-border: rgba(167, 139, 250, 0.24);
+
+  --cat-text-dot: #FB7185;
+  --cat-text-icon: #FDA4AF;
+  --cat-text-soft: rgba(251, 113, 133, 0.12);
+  --cat-text-border: rgba(251, 113, 133, 0.24);
+
+  --cat-time-dot: #FBBF24;
+  --cat-time-icon: #FDE68A;
+  --cat-time-soft: rgba(251, 191, 36, 0.12);
+  --cat-time-border: rgba(251, 191, 36, 0.24);
 
   --shadow-spotlight: 0 28px 80px -10px rgba(0, 0, 0, 0.72), 0 6px 20px -4px rgba(0, 0, 0, 0.45);
   --shadow-window: 0 24px 68px -12px rgba(0, 0, 0, 0.65), 0 2px 10px rgba(0, 0, 0, 0.35);

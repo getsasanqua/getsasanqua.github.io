@@ -1,18 +1,23 @@
 import { useMemo, useState } from 'react';
 import {
-  ArrowRight,
   Check,
-  Command,
   LayoutGrid,
-  Maximize2,
   Minimize2,
   Search,
   Send,
-  ShieldCheck,
   Sparkles,
 } from 'lucide-react';
 import sasanquaLogo from '../assets/sasanqua-logo.png';
-import { CLIPBOARD_SAMPLES, COPY, type Lang, TOOLS } from '../data/content';
+import {
+  CLIPBOARD_SAMPLES,
+  COPY,
+  type Lang,
+  TOOL_CATEGORIES,
+  TOOL_CATEGORY_MAP,
+  type ToolCategory,
+  TOOLS,
+} from '../data/content';
+import { ShortcutInline } from './ShortcutKeys';
 import { ToolIcon } from './ToolIcon';
 
 interface WorkbenchPreviewProps {
@@ -22,6 +27,7 @@ interface WorkbenchPreviewProps {
 export function WorkbenchPreview({ lang }: WorkbenchPreviewProps) {
   const t = COPY[lang].preview;
   const [mode, setMode] = useState<'spotlight' | 'catalog'>('spotlight');
+  const [catalogFilter, setCatalogFilter] = useState<'all' | ToolCategory>('all');
   const [sampleIndex, setSampleIndex] = useState(0);
   const [query, setQuery] = useState('');
   const [pipedTarget, setPipedTarget] = useState<string | null>(null);
@@ -38,6 +44,20 @@ export function WorkbenchPreview({ lang }: WorkbenchPreviewProps) {
         tool.categoryLabel[lang].toLowerCase().includes(q)
     );
   }, [lang, query]);
+
+  const groupedCatalogSections = useMemo(() => {
+    const targetCategories =
+      catalogFilter === 'all'
+        ? TOOL_CATEGORIES
+        : TOOL_CATEGORIES.filter((c) => c.id === catalogFilter);
+
+    return targetCategories
+      .map((category) => ({
+        category,
+        tools: filteredTools.filter((tool) => tool.category === category.id),
+      }))
+      .filter((section) => section.tools.length > 0);
+  }, [catalogFilter, filteredTools]);
 
   const quickLaunchTools = useMemo(() => {
     const matched = TOOLS.find((tool) => tool.id === activeSample.matchedToolId);
@@ -102,16 +122,20 @@ export function WorkbenchPreview({ lang }: WorkbenchPreviewProps) {
           <button
             type="button"
             onClick={handleSimulateSmartOpen}
-            className="font-mono-tabular inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--bg-surface-hover)]"
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--bg-surface-hover)]"
           >
-            <Command className="h-3 w-3 text-[var(--accent-primary)]" strokeWidth={1.75} />
-            {t.simulateBtn}
+            <span>{t.simulateBtn}</span>
+            <ShortcutInline
+              keys={['cmd', 'shift', 'V']}
+              size="sm"
+              className="text-[var(--accent-primary-text)]"
+            />
           </button>
 
           <div
             className="inline-flex rounded-md border border-[var(--border-subtle)] bg-[var(--bg-inset)] p-0.5"
             role="group"
-            aria-label="Shell tier mode"
+            aria-label="Window view"
           >
             <button
               type="button"
@@ -150,21 +174,41 @@ export function WorkbenchPreview({ lang }: WorkbenchPreviewProps) {
       >
         {mode === 'spotlight' ? (
           <div>
-            {/* Spotlight Search Bar */}
-            <div className="flex items-center gap-3 border-b border-[var(--accent-primary)] bg-[var(--bg-canvas)] px-4 py-3.5">
-              <Search className="h-4 w-4 shrink-0 text-[var(--accent-primary)]" strokeWidth={1.75} />
-              <input
-                type="text"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder={t.searchPlaceholder}
-                aria-label={t.searchPlaceholder}
-                className="w-full bg-transparent text-[14px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none"
+            {/* Spotlight Header — Expanded-matched (icon-only brand to maximize search width) */}
+            <div className="flex items-center gap-2.5 border-b border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-4 py-2.5">
+              <img
+                src={sasanquaLogo}
+                alt="Sasanqua"
+                title="Sasanqua"
+                draggable={false}
+                className="h-8 w-8 shrink-0 select-none drop-shadow-[0_2px_6px_rgba(0,0,0,0.28)]"
               />
-              <span className="font-mono-tabular hidden shrink-0 items-center gap-1 rounded px-2 py-0.5 text-[10.5px] font-medium text-[var(--state-success)] bg-[var(--state-success-soft)] sm:inline-flex">
-                <ShieldCheck className="h-3 w-3" strokeWidth={1.9} />
-                RAM ONLY
-              </span>
+
+              <div className="relative flex min-w-0 flex-1 items-center">
+                <Search
+                  className="pointer-events-none absolute left-3 h-3.5 w-3.5 text-[var(--text-muted)]"
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                />
+                <input
+                  type="text"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder={t.searchPlaceholder}
+                  aria-label={t.searchPlaceholder}
+                  className="h-9 w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] pl-9 pr-3 text-[13px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] transition-colors focus:border-[var(--accent-primary)] focus:outline-none"
+                />
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setMode('catalog')}
+                className="inline-flex h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+                title={t.expandHint}
+              >
+                <LayoutGrid className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+                <span className="hidden sm:inline">{t.modeCatalog}</span>
+              </button>
             </div>
 
             {/* On-Demand Smart Clipboard Detection Hit Strip */}
@@ -186,7 +230,7 @@ export function WorkbenchPreview({ lang }: WorkbenchPreviewProps) {
                 {activeSample.summary[lang]}
               </p>
 
-              {/* Inline Decoded Output (Flat Interior with 1px divide-y, zero nested cards) */}
+              {/* Decoded Output */}
               <div className="mt-3 divide-y divide-[var(--border-subtle)] border-t border-[var(--border-subtle)]">
                 {activeSample.rows.map((row) => (
                   <div
@@ -211,7 +255,7 @@ export function WorkbenchPreview({ lang }: WorkbenchPreviewProps) {
                 ))}
               </div>
 
-              {/* Send output to... (PipeMenu) */}
+              {/* Send output to... */}
               <div className="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-subtle)] pt-2.5">
                 <div className="flex flex-wrap items-center gap-1.5">
                   <span className="inline-flex items-center gap-1 text-[11px] text-[var(--text-muted)]">
@@ -239,7 +283,7 @@ export function WorkbenchPreview({ lang }: WorkbenchPreviewProps) {
                 </div>
                 {pipedTarget && (
                   <span className="font-mono-tabular text-[11px] text-[var(--state-success)]">
-                    {t.pipedPrefix} {pipedTarget} (RAM)
+                    {t.pipedPrefix} {pipedTarget}
                   </span>
                 )}
               </div>
@@ -249,11 +293,13 @@ export function WorkbenchPreview({ lang }: WorkbenchPreviewProps) {
             <div className="p-4">
               <div className="mb-2.5 flex items-center justify-between">
                 <span className="font-mono-tabular text-[11px] font-medium uppercase tracking-wider text-[var(--text-muted)]">
-                  {query.trim() ? `${filteredTools.length} / 8` : t.favorites}
+                  {query.trim() ? `${filteredTools.length} / ${TOOLS.length}` : t.favorites}
                 </span>
-                <span className="font-mono-tabular text-[11px] text-[var(--text-muted)]">
-                  ↵ Enter
-                </span>
+                <ShortcutInline
+                  keys={['enter', 'Enter']}
+                  size="sm"
+                  className="text-[var(--text-muted)]"
+                />
               </div>
 
               {filteredTools.length === 0 ? (
@@ -285,9 +331,11 @@ export function WorkbenchPreview({ lang }: WorkbenchPreviewProps) {
                           >
                             <ToolIcon id={tool.id} className="h-3.5 w-3.5" />
                           </span>
-                          <span className="font-mono-tabular text-[10px] text-[var(--text-muted)]">
-                            {tool.shortcut}
-                          </span>
+                          <ShortcutInline
+                            keys={tool.shortcut}
+                            size="xs"
+                            className="text-[var(--text-muted)]"
+                          />
                         </div>
                         <span className="text-xs font-semibold text-[var(--text-primary)]">
                           {tool.name}
@@ -299,31 +347,21 @@ export function WorkbenchPreview({ lang }: WorkbenchPreviewProps) {
               )}
             </div>
 
-            {/* Spotlight Footer */}
-            <div className="flex items-center justify-between border-t border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-4 py-2.5 text-xs">
+            {/* Slim Spotlight Footer — matches desktop app */}
+            <div className="flex items-center justify-between gap-3 border-t border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-4 py-2 font-mono-tabular text-[11px] text-[var(--text-muted)]">
+              <span className="shrink-0">© 2026 Sasanqua</span>
               <button
                 type="button"
                 onClick={() => setMode('catalog')}
-                className="inline-flex cursor-pointer items-center gap-1.5 font-medium text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)]"
+                className="inline-flex cursor-pointer items-center gap-1.5 text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)]"
               >
-                <LayoutGrid className="h-3.5 w-3.5" strokeWidth={1.75} />
-                {t.expandHint}
-                <kbd className="font-mono-tabular ml-1 rounded border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-1.5 py-0.5 text-[10px] text-[var(--text-muted)]">
-                  ⌘E
-                </kbd>
-              </button>
-              <button
-                type="button"
-                onClick={() => setMode('catalog')}
-                aria-label={t.expandHint}
-                className="inline-flex cursor-pointer items-center gap-1 text-[11px] text-[var(--text-muted)] transition-colors hover:text-[var(--text-primary)]"
-              >
-                <Maximize2 className="h-3.5 w-3.5" strokeWidth={1.75} />
+                <ShortcutInline keys={['cmd', 'shift', 'A']} size="xs" />
+                <span>{t.expandHint}</span>
               </button>
             </div>
           </div>
         ) : (
-          /* Expanded Catalog Tier */
+          /* Expanded All Tools View */
           <div>
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-5 py-3">
               <div className="flex items-center gap-2.5">
@@ -364,58 +402,134 @@ export function WorkbenchPreview({ lang }: WorkbenchPreviewProps) {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 gap-3 p-5 sm:grid-cols-2 lg:grid-cols-4">
-              {filteredTools.map((tool) => {
-                const isHit = tool.id === activeSample.matchedToolId;
+            {/* Category Filter Strip */}
+            <div className="flex flex-wrap items-center gap-2 border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-5 py-2.5">
+              <button
+                type="button"
+                onClick={() => setCatalogFilter('all')}
+                className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-medium transition-colors ${
+                  catalogFilter === 'all'
+                    ? 'border-transparent bg-[var(--pill-active-bg)] text-[var(--pill-active-text)]'
+                    : 'border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]'
+                }`}
+              >
+                <span>{t.allToolsTitle}</span>
+                <span
+                  className={`font-mono-tabular text-[10px] ${
+                    catalogFilter === 'all'
+                      ? 'text-[var(--pill-active-count)]'
+                      : 'text-[var(--text-muted)]'
+                  }`}
+                >
+                  {TOOLS.length}
+                </span>
+              </button>
+              {TOOL_CATEGORIES.map((category) => {
+                const active = catalogFilter === category.id;
+                const count = TOOLS.filter((item) => item.category === category.id).length;
                 return (
                   <button
-                    key={tool.id}
+                    key={category.id}
                     type="button"
-                    onClick={() => handleSelectCatalogTool(tool.id)}
-                    className={`flex cursor-pointer flex-col rounded-xl border p-3.5 text-left transition-colors ${
-                      isHit
-                        ? 'border-[var(--accent-primary)] bg-[var(--bg-surface-hover)]'
-                        : 'border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:border-[var(--border-strong)] hover:bg-[var(--bg-surface-hover)]'
+                    onClick={() => setCatalogFilter(category.id)}
+                    className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-medium transition-colors ${
+                      active
+                        ? 'border-transparent bg-[var(--pill-active-bg)] text-[var(--pill-active-text)]'
+                        : 'border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]'
                     }`}
                   >
-                    <div className="flex items-start gap-2.5">
-                      <span
-                        className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border bg-[var(--bg-inset)] ${
-                          isHit
-                            ? 'border-[var(--accent-primary)] text-[var(--accent-primary)]'
-                            : 'border-[var(--border-subtle)] text-[var(--text-secondary)]'
-                        }`}
-                      >
-                        <ToolIcon id={tool.id} className="h-4 w-4" />
-                      </span>
-                      <div className="min-w-0">
-                        <div className="text-[13px] font-semibold text-[var(--text-primary)]">
-                          {tool.name}
-                        </div>
-                        <p className="mt-1 line-clamp-2 text-[12px] leading-snug text-[var(--text-secondary)]">
-                          {tool.description[lang]}
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="font-mono-tabular mt-3 flex items-center justify-between border-t border-[var(--border-subtle)] pt-2 text-[10px]">
-                      {isHit ? (
-                        <span className="font-semibold text-[var(--accent-primary-text)]">
-                          {t.clipboardHit}
-                        </span>
-                      ) : (
-                        <span className="text-[var(--text-muted)]">
-                          {tool.engine === 'rust' ? 'RUST' : 'TS'}
-                        </span>
-                      )}
-                      <span className="inline-flex items-center gap-1 text-[var(--text-muted)]">
-                        {tool.tier === 'inline' ? '680px' : 'EXPANDED'}
-                        <ArrowRight className="h-2.5 w-2.5" strokeWidth={1.75} />
-                      </span>
-                    </div>
+                    <span
+                      className="h-1.5 w-1.5 shrink-0 rounded-full"
+                      style={{ backgroundColor: `var(${category.dotVar})` }}
+                      aria-hidden="true"
+                    />
+                    <span>{category.label[lang]}</span>
+                    <span
+                      className={`font-mono-tabular text-[10px] ${
+                        active ? 'text-[var(--pill-active-count)]' : 'text-[var(--text-muted)]'
+                      }`}
+                    >
+                      {count}
+                    </span>
                   </button>
                 );
               })}
+            </div>
+
+            <div className="p-5">
+              {groupedCatalogSections.length === 0 ? (
+                <div className="py-10 text-center text-xs text-[var(--text-muted)]">
+                  {t.noMatch} <span className="font-mono-tabular text-[var(--text-primary)]">"{query}"</span>
+                </div>
+              ) : (
+                groupedCatalogSections.map(({ category, tools }, index) => (
+                  <div
+                    key={category.id}
+                    className={index > 0 ? 'mt-5 border-t border-[var(--border-subtle)] pt-5' : ''}
+                  >
+                    <div className="mb-3 flex items-center gap-2">
+                      <span
+                        className="h-2 w-2 shrink-0 rounded-full"
+                        style={{ backgroundColor: `var(${category.dotVar})` }}
+                        aria-hidden="true"
+                      />
+                      <span className="text-[13px] font-semibold tracking-tight text-[var(--text-primary)]">
+                        {category.label[lang]}
+                      </span>
+                      <span className="font-mono-tabular text-[11px] text-[var(--text-muted)]">
+                        {tools.length}
+                      </span>
+                    </div>
+
+                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                      {tools.map((tool) => {
+                        const cat = TOOL_CATEGORY_MAP[tool.category];
+                        const isHit = tool.id === activeSample.matchedToolId;
+                        return (
+                          <button
+                            key={tool.id}
+                            type="button"
+                            onClick={() => handleSelectCatalogTool(tool.id)}
+                            className={`flex cursor-pointer flex-col rounded-xl border p-3.5 text-left transition-colors ${
+                              isHit
+                                ? 'border-[var(--accent-primary)] bg-[var(--bg-surface-hover)]'
+                                : 'border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:border-[var(--border-strong)] hover:bg-[var(--bg-surface-hover)]'
+                            }`}
+                          >
+                            <div className="flex items-start gap-3">
+                              <span
+                                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border"
+                                style={{
+                                  backgroundColor: `var(${cat.softVar})`,
+                                  borderColor: `var(${cat.borderVar})`,
+                                  color: `var(${cat.iconVar})`,
+                                }}
+                              >
+                                <ToolIcon id={tool.id} className="h-4 w-4" />
+                              </span>
+                              <div className="min-w-0 flex-1">
+                                <div className="flex flex-wrap items-center gap-1.5">
+                                  <span className="text-[13px] font-semibold text-[var(--text-primary)]">
+                                    {tool.name}
+                                  </span>
+                                  {isHit && (
+                                    <span className="font-mono-tabular shrink-0 rounded bg-[var(--accent-primary-soft)] px-1.5 py-0.5 text-[10.5px] font-semibold tracking-wide text-[var(--accent-primary-text)]">
+                                      {t.clipboardHit}
+                                    </span>
+                                  )}
+                                </div>
+                                <p className="mt-1 line-clamp-2 text-[12px] leading-snug text-[var(--text-secondary)]">
+                                  {tool.description[lang]}
+                                </p>
+                              </div>
+                            </div>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                ))
+              )}
             </div>
           </div>
         )}
