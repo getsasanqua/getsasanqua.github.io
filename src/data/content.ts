@@ -74,7 +74,10 @@ export interface ToolItem {
 }
 
 export const GITHUB_ORG_URL = 'https://github.com/getsasanqua';
+export const GITHUB_REPO_URL = 'https://github.com/getsasanqua/sasanqua';
 export const GITHUB_RELEASES_URL = 'https://github.com/getsasanqua/sasanqua/releases';
+export const GITHUB_RELEASES_API_URL =
+  'https://api.github.com/repos/getsasanqua/sasanqua/releases?per_page=5';
 
 export const TOOLS: ToolItem[] = [
   {
@@ -186,6 +189,7 @@ export const COPY = {
       tools: 'Tools',
       privacy: 'Privacy',
       roadmap: 'Upcoming',
+      releases: 'Releases',
       download: 'Download',
     },
     hero: {
@@ -305,6 +309,30 @@ export const COPY = {
         },
       ],
     },
+    releases: {
+      heading: 'Releases',
+      lead: 'Download verified desktop builds published directly from GitHub Releases, complete with SHA-256 checksums.',
+      latestBadge: 'Latest',
+      prereleaseBadge: 'Pre-release',
+      publishedOn: 'Published',
+      downloadBtn: 'Download',
+      checksumLabel: 'Verify checksums',
+      viewOnGithub: 'Release notes on GitHub',
+      allReleasesLink: 'View all releases on GitHub',
+      previousHeading: 'Previous releases',
+      assetsCount: 'files',
+      emptyTitle: 'Releases are hosted on GitHub',
+      emptyBody:
+        'Check the GitHub Releases page for the latest macOS (.dmg) and Windows (Portable .zip Preview) installers and SHA-256 checksums.',
+      openReleasesCta: 'Open GitHub Releases',
+      macAppleSilicon: 'macOS · Apple Silicon',
+      macIntel: 'macOS · Intel',
+      macUniversal: 'macOS · Universal',
+      winPortable: 'Windows · Portable Preview (x64)',
+      winInstaller: 'Windows · Installer (x64)',
+      linuxPackage: 'Linux · Package',
+      otherAsset: 'Release asset',
+    },
     cta: {
       heading: 'Keep your tokens off random websites.',
       subtitle: 'Download Sasanqua for macOS or Windows Portable Preview, or explore the project on GitHub.',
@@ -322,6 +350,7 @@ export const COPY = {
       tools: 'Công cụ',
       privacy: 'Bảo mật',
       roadmap: 'Sắp ra mắt',
+      releases: 'Bản phát hành',
       download: 'Tải về',
     },
     hero: {
@@ -440,6 +469,30 @@ export const COPY = {
           detail: 'Bộ cài chính thức cho Windows (NSIS / MSI) bên cạnh bản Portable Preview hiện tại, cùng gói Linux (AppImage / .deb).',
         },
       ],
+    },
+    releases: {
+      heading: 'Bản phát hành',
+      lead: 'Tải trực tiếp các bản dựng desktop đã xác thực từ GitHub Releases kèm mã kiểm tra SHA-256.',
+      latestBadge: 'Mới nhất',
+      prereleaseBadge: 'Bản thử nghiệm',
+      publishedOn: 'Phát hành',
+      downloadBtn: 'Tải về',
+      checksumLabel: 'Kiểm tra SHA-256',
+      viewOnGithub: 'Ghi chú trên GitHub',
+      allReleasesLink: 'Xem tất cả bản phát hành trên GitHub',
+      previousHeading: 'Các bản trước',
+      assetsCount: 'tệp',
+      emptyTitle: 'Bản cài đặt được lưu trữ trên GitHub',
+      emptyBody:
+        'Mở trang GitHub Releases để tải bản cài đặt macOS (.dmg), Windows (Portable .zip Preview) mới nhất và mã kiểm tra SHA-256.',
+      openReleasesCta: 'Mở GitHub Releases',
+      macAppleSilicon: 'macOS · Apple Silicon',
+      macIntel: 'macOS · Intel',
+      macUniversal: 'macOS · Universal',
+      winPortable: 'Windows · Bản Portable Preview (x64)',
+      winInstaller: 'Windows · Bộ cài đặt (x64)',
+      linuxPackage: 'Linux · Gói cài đặt',
+      otherAsset: 'Tệp phát hành',
     },
     cta: {
       heading: 'Đừng dán token nội bộ lên các trang web lạ nữa.',

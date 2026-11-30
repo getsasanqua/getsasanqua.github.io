@@ -27,6 +27,7 @@ import spotlightInstantDark from './assets/screenshots/spotlight-instant-dark.pn
 import spotlightInstantLight from './assets/screenshots/spotlight-instant-light.png';
 import spotlightLight from './assets/screenshots/spotlight-light.png';
 import { AppScreenshot } from './components/AppScreenshot';
+import { ReleasesSection } from './components/ReleasesSection';
 import { KbdShortcut } from './components/ShortcutKeys';
 import { ThemePill } from './components/ThemePill';
 import { ToolIcon } from './components/ToolIcon';
@@ -34,6 +35,7 @@ import {
   COPY,
   GITHUB_ORG_URL,
   GITHUB_RELEASES_URL,
+  GITHUB_REPO_URL,
   type Lang,
   TOOL_CATEGORIES,
   TOOL_CATEGORY_MAP,
@@ -93,6 +95,9 @@ export default function App() {
             <a href="#roadmap" className="transition-colors hover:text-[var(--text-primary)]">
               {t.nav.roadmap}
             </a>
+            <a href="#releases" className="transition-colors hover:text-[var(--text-primary)]">
+              {t.nav.releases}
+            </a>
           </nav>
 
           <div className="flex items-center gap-2.5">
@@ -132,9 +137,7 @@ export default function App() {
             />
 
             <a
-              href={GITHUB_RELEASES_URL}
-              target="_blank"
-              rel="noreferrer"
+              href="#releases"
               className="hidden h-8 items-center gap-1.5 rounded-md bg-[var(--text-primary)] px-3 text-[13px] font-semibold text-[var(--bg-canvas)] transition-opacity hover:opacity-90 sm:inline-flex"
             >
               <Download className="h-3.5 w-3.5" strokeWidth={2} />
@@ -168,9 +171,7 @@ export default function App() {
 
               <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
                 <a
-                  href={GITHUB_RELEASES_URL}
-                  target="_blank"
-                  rel="noreferrer"
+                  href="#releases"
                   className="inline-flex h-11 items-center gap-2 rounded-md bg-[var(--text-primary)] px-5 text-[14px] font-semibold text-[var(--bg-canvas)] transition-opacity hover:opacity-90"
                 >
                   <Download className="h-4 w-4" strokeWidth={2} />
@@ -178,7 +179,7 @@ export default function App() {
                 </a>
 
                 <a
-                  href={GITHUB_ORG_URL}
+                  href={GITHUB_REPO_URL}
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex h-11 items-center gap-2 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-5 text-[14px] font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--bg-surface-hover)]"
@@ -673,6 +674,9 @@ export default function App() {
           </div>
         </section>
 
+        {/* Live Releases from GitHub */}
+        <ReleasesSection lang={lang} />
+
         {/* Final Download CTA Band */}
         <section className="px-5 py-16 sm:px-8 sm:py-24">
           <div className="mx-auto max-w-[1160px]">
@@ -712,7 +716,7 @@ export default function App() {
                 </a>
 
                 <a
-                  href={GITHUB_ORG_URL}
+                  href={GITHUB_REPO_URL}
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex h-11 items-center gap-2 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-5 text-[14px] font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--bg-surface-hover)]"
