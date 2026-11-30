@@ -57,6 +57,15 @@ function isChecksumAsset(name: string): boolean {
   return /sha256|checksum/i.test(name);
 }
 
+function isWindowsAsset(name: string): boolean {
+  const lower = name.toLowerCase();
+  return (
+    lower.endsWith('.exe') ||
+    lower.endsWith('.msi') ||
+    (lower.includes('win') && lower.endsWith('.zip'))
+  );
+}
+
 function describeAsset(
   name: string,
   t: (typeof COPY)[Lang]['releases'],
@@ -119,7 +128,7 @@ export function ReleasesSection({ lang }: { lang: Lang }) {
 
   const installerAssets = latest
     ? latest.assets
-        .filter((asset) => !isChecksumAsset(asset.name))
+        .filter((asset) => !isChecksumAsset(asset.name) && !isWindowsAsset(asset.name))
         .sort(
           (a, b) =>
             describeAsset(a.name, t).priority - describeAsset(b.name, t).priority,

@@ -193,9 +193,7 @@ export default function App() {
               <div className="font-mono-tabular mt-5 flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-[11.5px] text-[var(--text-muted)]">
                 <span className="text-[var(--text-secondary)]">{t.hero.metaMac}</span>
                 <span aria-hidden="true">·</span>
-                <span className="text-[var(--text-secondary)]">{t.hero.metaWin}</span>
-                <span aria-hidden="true">·</span>
-                <span>{t.hero.metaLinux}</span>
+                <span>{t.hero.metaPlatforms}</span>
               </div>
             </div>
 
@@ -694,8 +692,7 @@ export default function App() {
                     <Check className="h-3 w-3" strokeWidth={2} />
                     {t.cta.platformMac}
                   </span>
-                  <span className="inline-flex items-center gap-1.5 rounded bg-[var(--accent-primary-soft)] px-2.5 py-1 font-medium text-[var(--accent-primary-text)]">
-                    <Check className="h-3 w-3" strokeWidth={2} />
+                  <span className="rounded border border-[var(--border-subtle)] bg-[var(--bg-inset)] px-2.5 py-1 text-[var(--text-muted)]">
                     {t.cta.platformWin}
                   </span>
                   <span className="rounded border border-[var(--border-subtle)] bg-[var(--bg-inset)] px-2.5 py-1 text-[var(--text-muted)]">
