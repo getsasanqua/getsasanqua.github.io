@@ -134,7 +134,7 @@ rounded:
 
 ## Overview
 
-Sasanqua's marketing landing page inherits the exact visual system of the desktop application (`app/DESIGN.md` — **"The Matte Obsidian Workbench"**) and adapts its typography scale and pacing to a Persuade surface. Rather than using SaaS gradient blobs, decorative grids, or fabricated metrics, the hero stage elevates a live, interactive replica of Sasanqua's Two-Tier Spotlight Shell directly on the matte obsidian desktop ground (`#0C0D0F` dark / `#E8EAEE` light).
+Sasanqua's marketing landing page inherits the exact visual system of the desktop application (`app/DESIGN.md` — **"The Matte Obsidian Workbench"**) and adapts its typography scale and pacing to a Persuade surface. Rather than using SaaS gradient blobs, decorative grids, fake reactive mockups, or fabricated metrics, the hero stage and feature sections elevate real 2x Retina static screenshots of Sasanqua's Spotlight launcher, Instant Secret Copy, All Tools catalog (5 categories / 9 tools), and Disk & Dev Cleaner (Global Caches, Module Scanner, and Directory Inspector) directly on the matte obsidian desktop ground (`#0C0D0F` dark / `#E8EAEE` light), switching cleanly between Dark and Light captures with the page theme.
 
 ## Color & Depth Rules
 

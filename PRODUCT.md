@@ -13,23 +13,26 @@ Vite + React + TypeScript + Tailwind CSS v4 (matching the `app/` desktop fronten
 Software developers evaluating Sasanqua as a daily offline desktop toolkit (and engineering peers/reviewers exploring the project as a portfolio & open-source release) who work alongside an IDE and terminal and want fast, privacy-safe micro-utilities without ad-heavy or untrusted browser tools.
 
 ## Product Purpose
-The official marketing and download landing page for **Sasanqua** — a cross-platform desktop developer toolkit (macOS, Windows, Linux) built with Tauri v2 (Rust + React/TS + CodeMirror 6). Success means visitors immediately understand Sasanqua's Two-Tier Spotlight Shell, zero-polling Smart Clipboard Detection, and RAM-only privacy architecture, experience it live in an interactive preview, and click to download the macOS DMG release (with Windows/Linux clearly marked Coming soon) or explore the repository at `github.com/getsasanqua`.
+The official marketing and download landing page for **Sasanqua** — a cross-platform desktop developer toolkit (macOS, Windows, Linux) built with Tauri v2 (Rust + React/TS + CodeMirror 6). Success means visitors immediately understand Sasanqua's Two-Tier Spotlight Shell, zero-polling Smart Clipboard Detection, Spotlight Instant Secret Copy, native Disk & Dev Cleaner, and RAM-only privacy architecture through real captured screenshots of the app, and click to download Sasanqua for macOS (.dmg) or Windows (Portable .zip Preview) or explore the repository at `github.com/getsasanqua`.
 
 ## Positioning
-Privacy-safe Smart Clipboard Detection with zero background clipboard polling: clipboard contents are read strictly on demand via two global hotkeys (`⌘K` Command Palette ranked by clipboard-pattern matches, `⌘⇧V` Smart-Open jumping directly into the highest-confidence tool pre-filled), backed by native Rust performance (OS CSPRNG, streaming large-file checksums) and RAM-only ephemeral tool inputs that clear on quit.
+Privacy-safe Smart Clipboard Detection with zero background clipboard polling: clipboard contents are read strictly on demand via two global hotkeys (`⌘K` / `Ctrl+Alt+K` Command Palette ranked by clipboard-pattern matches, `⌘⇧V` / `Ctrl+Alt+V` Smart-Open jumping directly into the highest-confidence tool pre-filled), instant CSPRNG secret copy directly from Spotlight (`jwt`, `api`, `pass`, `hex`), native Rust disk & developer cache cleaning with directory inspection and path guardrails, and RAM-only ephemeral tool inputs that clear on quit.
 
 ## Operating Context
 - Bilingual landing page (**EN / VI toggle** in the top navigation bar; English by default, switchable to Vietnamese at any time).
 - Supports both **Dark mode** (default, Matte Obsidian Workbench) and **Light mode** (Crisp Daylight Workbench) via Sasanqua's signature tactile `ThemePill` toggle.
-- Primary proof is an **Interactive Live Preview** right on the landing page: visitors can trigger real clipboard samples (UUIDv7, Unix timestamp, Cron expression, SHA-256 hash, Regex pattern) to see Smart Clipboard Detection match instantaneously, switch between the compact Spotlight launcher and the Expanded Catalog view, and toggle Dark/Light themes live.
+- Primary proof is **real, static, 2x Retina captured screenshots** of the desktop application in both Dark and Light themes (automatically switching with the page theme, with zero fake reactive app widgets): Spotlight with Smart Clipboard Detection, Spotlight Instant Secret Copy, Expanded All Tools catalog, and Disk & Dev Cleaner (Global Caches & Trash, Recursive Module Scanner, and Cache Directory Inspector).
 - Must remain truthful: no fabricated user counts, testimonials, synthetic benchmarks, or commercial pricing claims.
 
 ## Capabilities and Constraints
-- **Phase 1 MVP (8 tools across 2 categories):**
-  - *Generators & Crypto:* UUID / ULID / NanoID (bulk generation + UUIDv7/ULID timestamp inspection), Hash & HMAC (MD5, SHA-1/256/512, HMAC + drag-and-drop large file streaming checksums in Rust), Password & Secret Generator (Rust CSPRNG, entropy meter, saved presets), QR Code Generator (ECC levels, PNG/SVG export).
-  - *Text, Regex & Time:* Regex Tester (live match & capture-group highlighting, replace mode, cheatsheet), Text Diff (side-by-side & inline via CodeMirror 6 Merge), Unix Timestamp & Timezone Converter (sec/ms/ns, ISO-8601, relative time, multi-timezone), Cron Expression Parser (natural-language explanation + next N scheduled runs).
-- **Phase 2 Roadmap (clearly labeled as upcoming, not shipped):** Data Formatters & Converters (JSON, YAML, TOML, XML, CSV, SQL), Encoders & Auth (Base64, URL, HTML Entities, JWT Decoder/Debugger), cross-platform CI build matrix for Windows (NSIS/MSI) and Linux (AppImage/deb).
-- **Platform availability:** macOS DMG release primary download; Windows and Linux explicitly marked Coming soon.
+- **Shipped Utilities (9 tools across 5 categories):**
+  - *Encoding & Hashing:* Hash & HMAC (MD5, SHA-1/256/512, HMAC + drag-and-drop large file streaming checksums in Rust).
+  - *Generators:* UUID / ULID / NanoID (bulk generation + UUIDv7/ULID timestamp inspection), Password & Secret Generator (Rust CSPRNG, Base64URL/Hex/Charset, JWT/API presets, Spotlight Instant Copy, entropy meter), QR Code Generator (ECC levels, PNG/SVG export).
+  - *Text:* Regex Tester (live match & capture-group highlighting, replace mode, cheatsheet), Text Diff (side-by-side & inline via CodeMirror 6 Merge).
+  - *Time & Date:* Unix Timestamp & Timezone Converter (sec/ms/ns, ISO-8601, relative time, multi-timezone), Cron Expression Parser (natural-language explanation + next N scheduled runs).
+  - *System:* Disk & Dev Cleaner (native Rust parallel scanner for 17 global dev cache ecosystems + System Trash/Recycle Bin, Project Artifacts, Recursive Module Scanner for `node_modules`/`target`/`.venv`/custom folders with age filters, Cache Directory Inspector drawer, Move-to-Trash or Permanent Delete behind confirmation modal & path safety blocklist, TTL scan cache, and Spotlight quick actions).
+- **Phase 2 Roadmap (clearly labeled as upcoming, not shipped):** Data Formatters & Converters (JSON, YAML, TOML, XML, CSV, SQL), Encoders & Auth (Base64, URL, HTML Entities, JWT Decoder/Debugger), signed Windows installers (NSIS/MSI) alongside today's Portable preview, and Linux packages (AppImage/.deb).
+- **Platform availability:** macOS (`.dmg`) available; Windows (`Portable .zip Preview`) available; Linux explicitly marked Coming soon.
 - **Extensibility & Architecture:** Built-in modular Tool Registry + `Send output to...` (`PipeMenu`) cross-tool handoff in ephemeral RAM; local JSON/SQLite storage for settings/favorites/presets only; active inputs stay in RAM and wipe on quit.
 - **Zero-telemetry ethos:** Self-hosted fonts (`Public Sans`, `JetBrains Mono`) and local assets so the landing page itself honors Sasanqua's clean, fast, zero-bloat craft.
 

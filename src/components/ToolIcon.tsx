@@ -1,6 +1,7 @@
 import {
   CalendarClock,
   Clock,
+  Eraser,
   Fingerprint,
   GitCompareArrows,
   Hash,
@@ -32,6 +33,8 @@ export function ToolIcon({ id, className = 'h-4 w-4' }: ToolIconProps) {
       return <Clock className={className} strokeWidth={1.75} />;
     case 'cron':
       return <CalendarClock className={className} strokeWidth={1.75} />;
+    case 'cleaner':
+      return <Eraser className={className} strokeWidth={1.75} />;
     default:
       return <Hash className={className} strokeWidth={1.75} />;
   }

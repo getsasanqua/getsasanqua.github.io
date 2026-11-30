@@ -4,15 +4,32 @@ import {
   Check,
   Clock,
   Download,
+  Eraser,
+  FolderSearch,
   Github,
-  Keyboard,
   Layers,
+  ListTree,
+  ShieldCheck,
+  Sparkles,
+  Zap,
 } from 'lucide-react';
 import sasanquaLogo from './assets/sasanqua-logo.png';
+import allToolsDark from './assets/screenshots/all-tools-dark.png';
+import allToolsLight from './assets/screenshots/all-tools-light.png';
+import cleanerCachesDark from './assets/screenshots/cleaner-caches-dark.png';
+import cleanerCachesLight from './assets/screenshots/cleaner-caches-light.png';
+import cleanerInspectorDark from './assets/screenshots/cleaner-inspector-dark.png';
+import cleanerInspectorLight from './assets/screenshots/cleaner-inspector-light.png';
+import cleanerModulesDark from './assets/screenshots/cleaner-modules-dark.png';
+import cleanerModulesLight from './assets/screenshots/cleaner-modules-light.png';
+import spotlightDark from './assets/screenshots/spotlight-dark.png';
+import spotlightInstantDark from './assets/screenshots/spotlight-instant-dark.png';
+import spotlightInstantLight from './assets/screenshots/spotlight-instant-light.png';
+import spotlightLight from './assets/screenshots/spotlight-light.png';
+import { AppScreenshot } from './components/AppScreenshot';
 import { KbdShortcut } from './components/ShortcutKeys';
 import { ThemePill } from './components/ThemePill';
 import { ToolIcon } from './components/ToolIcon';
-import { WorkbenchPreview } from './components/WorkbenchPreview';
 import {
   COPY,
   GITHUB_ORG_URL,
@@ -57,9 +74,15 @@ export default function App() {
             <span>Sasanqua</span>
           </a>
 
-          <nav aria-label="Primary" className="hidden items-center gap-6 text-[13px] font-medium text-[var(--text-secondary)] md:flex">
+          <nav
+            aria-label="Primary"
+            className="hidden items-center gap-6 text-[13px] font-medium text-[var(--text-secondary)] md:flex"
+          >
             <a href="#workflow" className="transition-colors hover:text-[var(--text-primary)]">
               {t.nav.features}
+            </a>
+            <a href="#cleaner" className="transition-colors hover:text-[var(--text-primary)]">
+              {t.nav.cleaner}
             </a>
             <a href="#tools" className="transition-colors hover:text-[var(--text-primary)]">
               {t.nav.tools}
@@ -125,7 +148,7 @@ export default function App() {
         {/* Hero Stage */}
         <section className="border-b border-[var(--border-subtle)] bg-[var(--bg-desktop)] px-5 pb-16 pt-14 sm:px-8 sm:pb-24 sm:pt-20">
           <div className="mx-auto max-w-[1160px]">
-            <div className="mx-auto max-w-[760px] text-center">
+            <div className="mx-auto max-w-[780px] text-center">
               <div className="mb-5 flex justify-center">
                 <img
                   src={sasanquaLogo}
@@ -139,7 +162,7 @@ export default function App() {
                 {t.hero.title}
               </h1>
 
-              <p className="mx-auto mt-5 max-w-[64ch] text-[15px] leading-[1.6] text-[var(--text-secondary)] sm:text-[17px]">
+              <p className="mx-auto mt-5 max-w-[66ch] text-[15px] leading-[1.6] text-[var(--text-secondary)] sm:text-[17px]">
                 {t.hero.subtitle}
               </p>
 
@@ -167,14 +190,27 @@ export default function App() {
               </div>
 
               <div className="font-mono-tabular mt-5 flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-[11.5px] text-[var(--text-muted)]">
-                <span>{t.hero.metaMac}</span>
+                <span className="text-[var(--text-secondary)]">{t.hero.metaMac}</span>
                 <span aria-hidden="true">·</span>
-                <span>{t.hero.metaPlatforms}</span>
+                <span className="text-[var(--text-secondary)]">{t.hero.metaWin}</span>
+                <span aria-hidden="true">·</span>
+                <span>{t.hero.metaLinux}</span>
               </div>
             </div>
 
-            {/* Interactive Spotlight & Smart Clipboard Preview */}
-            <WorkbenchPreview lang={lang} />
+            {/* Static Real Spotlight Desktop Screenshot */}
+            <figure className="mx-auto mt-12 max-w-[700px]">
+              <AppScreenshot
+                darkSrc={spotlightDark}
+                lightSrc={spotlightLight}
+                theme={theme}
+                alt={t.hero.screenshotAlt}
+                shadow="spotlight"
+              />
+              <figcaption className="mt-4 text-center text-[12px] text-[var(--text-muted)]">
+                {t.hero.screenshotCaption}
+              </figcaption>
+            </figure>
           </div>
         </section>
 
@@ -190,68 +226,241 @@ export default function App() {
               </p>
             </div>
 
-            <div className="mt-10 grid grid-cols-1 overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] lg:grid-cols-2 lg:divide-x lg:divide-[var(--border-subtle)]">
-              <div className="flex flex-col justify-between p-6 sm:p-8">
-                <div>
-                  <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-inset)] text-[var(--accent-primary)]">
-                    <Keyboard className="h-4 w-4" strokeWidth={1.75} />
+            <div className="mt-12 space-y-12">
+              {/* Pillar 1: On-Demand Smart Clipboard & Instant Secret Copy */}
+              <div className="grid grid-cols-1 items-center gap-8 overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-6 sm:p-8 lg:grid-cols-12 lg:gap-10">
+                <div className="flex flex-col justify-between lg:col-span-5">
+                  <div>
+                    <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-inset)] text-[var(--accent-primary)]">
+                      <Zap className="h-4 w-4" strokeWidth={1.75} />
+                    </div>
+                    <h3 className="mt-4 text-[18px] font-semibold tracking-[-0.01em]">
+                      {t.workflow.hotkeyTitle}
+                    </h3>
+                    <p className="mt-2.5 text-[14px] leading-[1.6] text-[var(--text-secondary)]">
+                      {t.workflow.hotkeyBody}
+                    </p>
                   </div>
-                  <h3 className="mt-4 text-[18px] font-semibold tracking-[-0.01em]">
-                    {t.workflow.hotkeyTitle}
-                  </h3>
-                  <p className="mt-2.5 text-[14px] leading-[1.6] text-[var(--text-secondary)]">
-                    {t.workflow.hotkeyBody}
-                  </p>
+
+                  <div className="mt-6 divide-y divide-[var(--border-subtle)] border-t border-[var(--border-subtle)]">
+                    <div className="flex items-center justify-between gap-4 py-3">
+                      <span className="text-[13px] text-[var(--text-secondary)]">
+                        {t.workflow.hotkey1Desc}
+                      </span>
+                      <KbdShortcut keys={['cmd', 'K']} size="md" tone="strong" />
+                    </div>
+                    <div className="flex items-center justify-between gap-4 py-3">
+                      <span className="text-[13px] text-[var(--text-secondary)]">
+                        {t.workflow.hotkey2Desc}
+                      </span>
+                      <KbdShortcut keys={['cmd', 'shift', 'V']} size="md" tone="accent" />
+                    </div>
+                    <div className="flex items-center justify-between gap-4 py-3">
+                      <span className="text-[13px] text-[var(--text-secondary)]">
+                        {t.workflow.hotkey3Desc}
+                      </span>
+                      <KbdShortcut keys={['enter', 'Enter']} size="md" tone="accent" />
+                    </div>
+                  </div>
                 </div>
 
-                <div className="mt-6 divide-y divide-[var(--border-subtle)] border-t border-[var(--border-subtle)]">
-                  <div className="flex items-center justify-between gap-4 py-3.5">
-                    <span className="text-[13px] text-[var(--text-secondary)]">
-                      {t.workflow.hotkey1Desc}
-                    </span>
-                    <KbdShortcut keys={['cmd', 'K']} size="md" tone="strong" />
+                <figure className="lg:col-span-7">
+                  <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-desktop)] p-3 sm:p-5">
+                    <AppScreenshot
+                      darkSrc={spotlightInstantDark}
+                      lightSrc={spotlightInstantLight}
+                      theme={theme}
+                      alt={t.workflow.instantShotAlt}
+                      shadow="window"
+                    />
                   </div>
-                  <div className="flex items-center justify-between gap-4 py-3.5">
-                    <span className="text-[13px] text-[var(--text-secondary)]">
-                      {t.workflow.hotkey2Desc}
-                    </span>
-                    <KbdShortcut keys={['cmd', 'shift', 'V']} size="md" tone="accent" />
+                  <figcaption className="mt-2.5 text-center text-[12px] text-[var(--text-muted)]">
+                    {t.workflow.instantShotCaption}
+                  </figcaption>
+                </figure>
+              </div>
+
+              {/* Pillar 2: Two-Tier Spotlight Shell & All Tools Catalog */}
+              <div className="grid grid-cols-1 items-center gap-8 overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-6 sm:p-8 lg:grid-cols-12 lg:gap-10">
+                <figure className="order-2 lg:order-1 lg:col-span-7">
+                  <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-desktop)] p-3 sm:p-5">
+                    <AppScreenshot
+                      darkSrc={allToolsDark}
+                      lightSrc={allToolsLight}
+                      theme={theme}
+                      alt={t.workflow.allToolsShotAlt}
+                      shadow="window"
+                    />
+                  </div>
+                  <figcaption className="mt-2.5 text-center text-[12px] text-[var(--text-muted)]">
+                    {t.workflow.allToolsShotCaption}
+                  </figcaption>
+                </figure>
+
+                <div className="order-1 flex flex-col justify-between lg:order-2 lg:col-span-5">
+                  <div>
+                    <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-inset)] text-[var(--text-primary)]">
+                      <Layers className="h-4 w-4" strokeWidth={1.75} />
+                    </div>
+                    <h3 className="mt-4 text-[18px] font-semibold tracking-[-0.01em]">
+                      {t.workflow.shellTitle}
+                    </h3>
+                    <p className="mt-2.5 text-[14px] leading-[1.6] text-[var(--text-secondary)]">
+                      {t.workflow.shellBody}
+                    </p>
+                  </div>
+
+                  <div className="mt-6 divide-y divide-[var(--border-subtle)] border-t border-[var(--border-subtle)]">
+                    <div className="flex flex-col gap-1 py-3.5">
+                      <span className="font-mono-tabular text-xs font-medium text-[var(--accent-primary-text)]">
+                        {t.workflow.tier1Label}
+                      </span>
+                      <span className="text-[13px] text-[var(--text-secondary)]">
+                        {t.workflow.tier1Tools}
+                      </span>
+                    </div>
+                    <div className="flex flex-col gap-1 py-3.5">
+                      <span className="font-mono-tabular text-xs font-medium text-[var(--text-primary)]">
+                        {t.workflow.tier2Label}
+                      </span>
+                      <span className="text-[13px] text-[var(--text-secondary)]">
+                        {t.workflow.tier2Tools}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Dedicated Disk & Dev Cleaner Feature Section */}
+        <section
+          id="cleaner"
+          className="border-b border-[var(--border-subtle)] bg-[var(--bg-desktop)] px-5 py-16 sm:px-8 sm:py-24"
+        >
+          <div className="mx-auto max-w-[1160px]">
+            <div className="max-w-[68ch]">
+              <h2 className="text-[28px] font-bold leading-[1.18] tracking-[-0.02em] sm:text-[34px]">
+                {t.cleaner.heading}
+              </h2>
+              <p className="mt-3 text-[15px] leading-[1.6] text-[var(--text-secondary)]">
+                {t.cleaner.lead}
+              </p>
+            </div>
+
+            {/* Primary Showcase: Global Caches & System Trash */}
+            <div className="mt-10 overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]">
+              <div className="border-b border-[var(--border-subtle)] px-6 py-5 sm:px-8">
+                <div className="flex items-start gap-3">
+                  <span
+                    className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border"
+                    style={{
+                      backgroundColor: 'var(--cat-sys-soft)',
+                      borderColor: 'var(--cat-sys-border)',
+                      color: 'var(--cat-sys-icon)',
+                    }}
+                  >
+                    <Eraser className="h-4 w-4" strokeWidth={1.75} />
+                  </span>
+                  <div className="max-w-[74ch]">
+                    <h3 className="text-[16px] font-semibold text-[var(--text-primary)]">
+                      {t.cleaner.cachesTitle}
+                    </h3>
+                    <p className="mt-1 text-[14px] leading-[1.6] text-[var(--text-secondary)]">
+                      {t.cleaner.cachesBody}
+                    </p>
                   </div>
                 </div>
               </div>
 
-              <div className="flex flex-col justify-between border-t border-[var(--border-subtle)] p-6 sm:p-8 lg:border-t-0">
-                <div>
-                  <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-inset)] text-[var(--text-primary)]">
-                    <Layers className="h-4 w-4" strokeWidth={1.75} />
-                  </div>
-                  <h3 className="mt-4 text-[18px] font-semibold tracking-[-0.01em]">
-                    {t.workflow.shellTitle}
-                  </h3>
-                  <p className="mt-2.5 text-[14px] leading-[1.6] text-[var(--text-secondary)]">
-                    {t.workflow.shellBody}
-                  </p>
-                </div>
-
-                <div className="mt-6 divide-y divide-[var(--border-subtle)] border-t border-[var(--border-subtle)]">
-                  <div className="flex flex-col gap-1 py-3.5 sm:flex-row sm:items-center sm:justify-between">
-                    <span className="font-mono-tabular text-xs font-medium text-[var(--accent-primary-text)]">
-                      {t.workflow.tier1Label}
-                    </span>
-                    <span className="text-[13px] text-[var(--text-secondary)]">
-                      {t.workflow.tier1Tools}
-                    </span>
-                  </div>
-                  <div className="flex flex-col gap-1 py-3.5 sm:flex-row sm:items-center sm:justify-between">
-                    <span className="font-mono-tabular text-xs font-medium text-[var(--text-primary)]">
-                      {t.workflow.tier2Label}
-                    </span>
-                    <span className="text-[13px] text-[var(--text-secondary)]">
-                      {t.workflow.tier2Tools}
-                    </span>
-                  </div>
+              <div className="bg-[var(--bg-canvas)] p-4 sm:p-7">
+                <div className="mx-auto max-w-[1000px]">
+                  <AppScreenshot
+                    darkSrc={cleanerCachesDark}
+                    lightSrc={cleanerCachesLight}
+                    theme={theme}
+                    alt={t.cleaner.cachesShotAlt}
+                    shadow="window"
+                  />
                 </div>
               </div>
+            </div>
+
+            {/* Secondary Showcase Pair: Module Scanner + Directory Inspector */}
+            <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2">
+              <div className="flex flex-col overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]">
+                <div className="border-b border-[var(--border-subtle)] p-6">
+                  <div className="flex items-center gap-2.5">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-inset)] text-[var(--accent-primary)]">
+                      <FolderSearch className="h-4 w-4" strokeWidth={1.75} />
+                    </span>
+                    <h3 className="text-[16px] font-semibold text-[var(--text-primary)]">
+                      {t.cleaner.modulesTitle}
+                    </h3>
+                  </div>
+                  <p className="mt-2.5 text-[13.5px] leading-[1.6] text-[var(--text-secondary)]">
+                    {t.cleaner.modulesBody}
+                  </p>
+                </div>
+                <div className="flex-1 bg-[var(--bg-canvas)] p-4 sm:p-5">
+                  <AppScreenshot
+                    darkSrc={cleanerModulesDark}
+                    lightSrc={cleanerModulesLight}
+                    theme={theme}
+                    alt={t.cleaner.modulesShotAlt}
+                    shadow="window"
+                  />
+                </div>
+              </div>
+
+              <div className="flex flex-col overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]">
+                <div className="border-b border-[var(--border-subtle)] p-6">
+                  <div className="flex items-center gap-2.5">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-inset)] text-[var(--accent-primary)]">
+                      <ListTree className="h-4 w-4" strokeWidth={1.75} />
+                    </span>
+                    <h3 className="text-[16px] font-semibold text-[var(--text-primary)]">
+                      {t.cleaner.inspectorTitle}
+                    </h3>
+                  </div>
+                  <p className="mt-2.5 text-[13.5px] leading-[1.6] text-[var(--text-secondary)]">
+                    {t.cleaner.inspectorBody}
+                  </p>
+                </div>
+                <div className="flex-1 bg-[var(--bg-canvas)] p-4 sm:p-5">
+                  <AppScreenshot
+                    darkSrc={cleanerInspectorDark}
+                    lightSrc={cleanerInspectorLight}
+                    theme={theme}
+                    alt={t.cleaner.inspectorShotAlt}
+                    shadow="window"
+                  />
+                </div>
+              </div>
+            </div>
+
+            {/* 3-Column Hairline Spec Strip */}
+            <div className="mt-6 grid grid-cols-1 divide-y divide-[var(--border-subtle)] overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] md:grid-cols-3 md:divide-x md:divide-y-0">
+              {t.cleaner.highlights.map((item, idx) => (
+                <div key={item.label} className="p-6">
+                  <div className="flex items-center gap-2">
+                    {idx === 0 ? (
+                      <ShieldCheck className="h-4 w-4 text-[var(--state-success)]" strokeWidth={1.75} />
+                    ) : idx === 1 ? (
+                      <Sparkles className="h-4 w-4 text-[var(--accent-primary)]" strokeWidth={1.75} />
+                    ) : (
+                      <Clock className="h-4 w-4 text-[var(--text-secondary)]" strokeWidth={1.75} />
+                    )}
+                    <h4 className="text-[14px] font-semibold text-[var(--text-primary)]">
+                      {item.label}
+                    </h4>
+                  </div>
+                  <p className="mt-2 text-[13px] leading-[1.55] text-[var(--text-secondary)]">
+                    {item.detail}
+                  </p>
+                </div>
+              ))}
             </div>
           </div>
         </section>
@@ -481,7 +690,8 @@ export default function App() {
                     <Check className="h-3 w-3" strokeWidth={2} />
                     {t.cta.platformMac}
                   </span>
-                  <span className="rounded border border-[var(--border-subtle)] bg-[var(--bg-inset)] px-2.5 py-1 text-[var(--text-muted)]">
+                  <span className="inline-flex items-center gap-1.5 rounded bg-[var(--accent-primary-soft)] px-2.5 py-1 font-medium text-[var(--accent-primary-text)]">
+                    <Check className="h-3 w-3" strokeWidth={2} />
                     {t.cta.platformWin}
                   </span>
                   <span className="rounded border border-[var(--border-subtle)] bg-[var(--bg-inset)] px-2.5 py-1 text-[var(--text-muted)]">
